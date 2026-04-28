@@ -17,7 +17,7 @@ const ConfidenceBar = ({ value }) => {
   useEffect(() => { setTimeout(() => setWidth(value), 200); }, [value]);
   const color = value >= 80 ? '#10b981' : value >= 60 ? '#f59e0b' : '#ef4444';
   return (
-    <div className="w-full bg-neutral-900 rounded-full h-2.5 overflow-hidden">
+    <div className="w-full bg-neutral-200 dark:bg-neutral-900 rounded-full h-2.5 overflow-hidden">
       <div
         className="h-full rounded-full confidence-fill"
         style={{ width: `${width}%`, backgroundColor: color }}
@@ -46,9 +46,9 @@ const StarRating = ({ value, onChange }) => (
 const ActionSteps = ({ steps }) => (
   <div className="space-y-3">
     {steps.map((s, i) => (
-      <div key={i} className="flex gap-4 items-start p-4 bg-neutral-950 rounded-xl border border-neutral-800 group hover:border-primary-500/30 transition-colors">
+      <div key={i} className="flex gap-4 items-start p-4 bg-neutral-100 dark:bg-neutral-950 rounded-xl border border-neutral-200 dark:border-neutral-800 group hover:border-primary-500/30 transition-colors">
         <span className="flex-shrink-0 w-7 h-7 rounded-full primary-gradient flex items-center justify-center text-xs font-black">{i + 1}</span>
-        <p className="text-neutral-300 text-sm leading-relaxed pt-0.5">{s}</p>
+        <p className="text-neutral-700 dark:text-neutral-300 text-sm leading-relaxed pt-0.5">{s}</p>
       </div>
     ))}
   </div>
@@ -145,19 +145,19 @@ const Dashboard = ({ id }) => {
       {/* ── Header ──────────────────────────────────────────────────────── */}
       <div className="flex justify-between items-start flex-wrap gap-4">
         <div>
-          <h1 className="text-4xl font-black text-white mb-1">Analysis Dashboard</h1>
-          <p className="text-neutral-500 font-medium">{data.title || `Decision #${id}`}</p>
+          <h1 className="text-4xl font-black text-neutral-900 dark:text-white mb-1">Analysis Dashboard</h1>
+          <p className="text-neutral-600 dark:text-neutral-500 font-medium">{data.title || `Decision #${id}`}</p>
         </div>
         <div className="flex flex-wrap gap-3">
-          <div className="px-4 py-2 bg-neutral-800 rounded-xl text-sm border border-neutral-700 font-mono text-neutral-400">
-            ID <span className="text-primary-400 ml-1">#{id}</span>
+          <div className="px-4 py-2 bg-neutral-100 dark:bg-neutral-800 rounded-xl text-sm border border-neutral-200 dark:border-neutral-700 font-mono text-neutral-600 dark:text-neutral-400">
+            ID <span className="text-primary-500 ml-1">#{id}</span>
           </div>
           {data.used_llm ? (
             <div className="flex items-center gap-2 px-4 py-2 rounded-xl border border-primary-500/30 bg-primary-500/10 text-primary-400 text-sm font-semibold">
               <Sparkles size={14} /> Gemini Flash
             </div>
           ) : (
-            <div className="flex items-center gap-2 px-4 py-2 rounded-xl border border-neutral-700 bg-neutral-800 text-neutral-500 text-sm font-medium">
+            <div className="flex items-center gap-2 px-4 py-2 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-500 text-sm font-medium">
               <Cpu size={14} /> Rule Engine
             </div>
           )}
@@ -186,11 +186,11 @@ const Dashboard = ({ id }) => {
 
         {/* Confidence card */}
         <div className="glass p-8 flex flex-col justify-between">
-          <h3 className="text-sm font-bold text-neutral-400 uppercase tracking-widest mb-6">Model Confidence</h3>
+          <h3 className="text-sm font-bold text-neutral-500 dark:text-neutral-400 uppercase tracking-widest mb-6">Model Confidence</h3>
           <div className="flex items-center justify-center flex-1">
             <div className="relative">
               <svg viewBox="0 0 120 120" className="w-36 h-36 -rotate-90">
-                <circle cx="60" cy="60" r="48" fill="none" stroke="#262626" strokeWidth="10" />
+                <circle cx="60" cy="60" r="48" fill="none" className="stroke-neutral-200 dark:stroke-neutral-800" strokeWidth="10" />
                 <circle
                   cx="60" cy="60" r="48" fill="none" stroke="#10b981" strokeWidth="10"
                   strokeDasharray={`${2 * Math.PI * 48 * conf / 100} ${2 * Math.PI * 48}`}
@@ -199,16 +199,16 @@ const Dashboard = ({ id }) => {
                 />
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center rotate-90">
-                <span className="text-3xl font-black text-white">{conf}%</span>
-                <span className="text-xs text-neutral-500 font-medium">Confidence</span>
+                <span className="text-3xl font-black text-neutral-900 dark:text-white">{conf}%</span>
+                <span className="text-xs text-neutral-500 dark:text-neutral-500 font-medium">Confidence</span>
               </div>
             </div>
           </div>
           <div className="mt-6 space-y-3">
             {probData.slice(0, 3).map((d, i) => (
               <div key={i}>
-                <div className="flex justify-between text-xs text-neutral-500 mb-1">
-                  <span className="font-medium text-neutral-300">{d.name}</span>
+                <div className="flex justify-between text-xs text-neutral-500 dark:text-neutral-500 mb-1">
+                  <span className="font-medium text-neutral-700 dark:text-neutral-300">{d.name}</span>
                   <span>{d.value}%</span>
                 </div>
                 <ConfidenceBar value={d.value} />
@@ -223,7 +223,7 @@ const Dashboard = ({ id }) => {
 
         {/* Success Probability Bar */}
         <div className="glass p-8">
-          <h3 className="text-sm font-bold text-neutral-400 uppercase tracking-widest mb-6">Success Probability</h3>
+          <h3 className="text-sm font-bold text-neutral-500 dark:text-neutral-400 uppercase tracking-widest mb-6">Success Probability</h3>
           <div className="h-52">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={probData} barSize={32}>
@@ -244,7 +244,7 @@ const Dashboard = ({ id }) => {
 
         {/* Risk Distribution Pie */}
         <div className="glass p-8 flex flex-col items-center">
-          <h3 className="text-sm font-bold text-neutral-400 uppercase tracking-widest mb-6 self-start">Risk Distribution</h3>
+          <h3 className="text-sm font-bold text-neutral-500 dark:text-neutral-400 uppercase tracking-widest mb-6 self-start">Risk Distribution</h3>
           <div className="w-full h-40">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
@@ -267,7 +267,7 @@ const Dashboard = ({ id }) => {
 
         {/* Radar Chart */}
         <div className="glass p-8">
-          <h3 className="text-sm font-bold text-neutral-400 uppercase tracking-widest mb-6">Option Radar</h3>
+          <h3 className="text-sm font-bold text-neutral-500 dark:text-neutral-400 uppercase tracking-widest mb-6">Option Radar</h3>
           <div className="h-52">
             <ResponsiveContainer width="100%" height="100%">
               <RadarChart data={radarData}>
@@ -285,22 +285,22 @@ const Dashboard = ({ id }) => {
       {/* ── Bias + Trade-offs ────────────────────────────────────────────── */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div className="glass p-8">
-          <h3 className="text-sm font-bold text-neutral-400 uppercase tracking-widest mb-5">Bias & Reasoning</h3>
-          <div className="flex gap-4 p-5 bg-neutral-950 rounded-2xl border border-neutral-800">
+          <h3 className="text-sm font-bold text-neutral-500 dark:text-neutral-400 uppercase tracking-widest mb-5">Bias & Reasoning</h3>
+          <div className="flex gap-4 p-5 bg-neutral-100 dark:bg-neutral-950 rounded-2xl border border-neutral-200 dark:border-neutral-800">
             <div className="p-3 bg-red-400/10 text-red-400 rounded-xl flex-shrink-0"><AlertTriangle size={20} /></div>
             <div>
-              <p className="text-xs font-bold text-neutral-400 uppercase tracking-wider mb-1">Bias Warning</p>
-              <p className="text-neutral-300 text-sm leading-relaxed">{data.bias || 'No significant cognitive bias detected.'}</p>
+              <p className="text-xs font-bold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider mb-1">Bias Warning</p>
+              <p className="text-neutral-700 dark:text-neutral-300 text-sm leading-relaxed">{data.bias || 'No significant cognitive bias detected.'}</p>
             </div>
           </div>
         </div>
         <div className="glass p-8">
-          <h3 className="text-sm font-bold text-neutral-400 uppercase tracking-widest mb-5">Key Trade-offs</h3>
-          <div className="flex gap-4 p-5 bg-neutral-950 rounded-2xl border border-neutral-800">
+          <h3 className="text-sm font-bold text-neutral-500 dark:text-neutral-400 uppercase tracking-widest mb-5">Key Trade-offs</h3>
+          <div className="flex gap-4 p-5 bg-neutral-100 dark:bg-neutral-950 rounded-2xl border border-neutral-200 dark:border-neutral-800">
             <div className="p-3 bg-blue-400/10 text-blue-400 rounded-xl flex-shrink-0"><ArrowRight size={20} /></div>
             <div>
-              <p className="text-xs font-bold text-neutral-400 uppercase tracking-wider mb-1">Trade-off Analysis</p>
-              <p className="text-neutral-300 text-sm leading-relaxed">{data.trade_offs || 'No trade-off data available.'}</p>
+              <p className="text-xs font-bold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider mb-1">Trade-off Analysis</p>
+              <p className="text-neutral-700 dark:text-neutral-300 text-sm leading-relaxed">{data.trade_offs || 'No trade-off data available.'}</p>
             </div>
           </div>
         </div>
@@ -317,18 +317,18 @@ const Dashboard = ({ id }) => {
       )}
 
       {/* ── Outcome Tracking ─────────────────────────────────────────────── */}
-      <div className="glass p-8 border border-dashed border-neutral-700">
-        <h3 className="text-sm font-bold text-neutral-400 uppercase tracking-widest mb-2 flex items-center gap-2">
+      <div className="glass p-8 border border-dashed border-neutral-300 dark:border-neutral-700">
+        <h3 className="text-sm font-bold text-neutral-500 dark:text-neutral-400 uppercase tracking-widest mb-2 flex items-center gap-2">
           <Star size={14} className="text-yellow-400" /> Mark Real Outcome
         </h3>
-        <p className="text-neutral-600 text-xs mb-6">
+        <p className="text-neutral-500 dark:text-neutral-600 text-xs mb-6">
           Come back later to record what actually happened — this improves future predictions.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
           <select
             value={outcome}
             onChange={e => setOutcome(e.target.value)}
-            className="flex-1 bg-neutral-950 border border-neutral-700 rounded-xl px-4 py-3 focus:border-primary-500 outline-none text-sm"
+            className="flex-1 bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-700 rounded-xl px-4 py-3 text-neutral-900 dark:text-white focus:border-primary-500 outline-none text-sm"
           >
             <option value="">— Select actual outcome —</option>
             {(data.options || []).map((opt, i) => <option key={i} value={opt}>{opt}</option>)}

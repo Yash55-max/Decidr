@@ -25,8 +25,8 @@ const HistoryPage = ({ onView }) => {
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-12">
         <div>
-          <h1 className="text-4xl font-black mb-1">Decision Vault</h1>
-          <p className="text-neutral-500">
+          <h1 className="text-4xl font-black text-neutral-900 dark:text-white mb-1">Decision Vault</h1>
+          <p className="text-neutral-600 dark:text-neutral-500">
             {loading ? 'Loading…' : `${decisions.length} decision${decisions.length !== 1 ? 's' : ''} recorded`}
           </p>
         </div>
@@ -39,12 +39,12 @@ const HistoryPage = ({ onView }) => {
             value={query}
             onChange={e => setQuery(e.target.value)}
             placeholder="Search decisions or options…"
-            className="w-full bg-neutral-950 border border-neutral-800 rounded-2xl py-3 pl-12 pr-6 outline-none focus:border-primary-500 transition-all font-medium text-sm"
+            className="w-full bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-2xl py-3 pl-12 pr-6 text-neutral-900 dark:text-white outline-none focus:border-primary-500 transition-all font-medium text-sm"
           />
           {query && (
             <button
               onClick={() => setQuery('')}
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-neutral-600 hover:text-white transition-colors"
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-neutral-500 dark:text-neutral-600 hover:text-neutral-900 dark:hover:text-white transition-colors"
             >✕</button>
           )}
         </div>
@@ -90,7 +90,7 @@ const HistoryPage = ({ onView }) => {
       ) : filtered.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-32 text-center">
           <div className="text-6xl mb-4">🧠</div>
-          <p className="text-neutral-500 font-medium text-lg">
+          <p className="text-neutral-600 dark:text-neutral-500 font-medium text-lg">
             {query ? `No decisions match "${query}"` : 'No decisions recorded yet. Start one now.'}
           </p>
         </div>
@@ -120,22 +120,22 @@ const DecisionCard = ({ decision: d, onClick }) => {
       <div className="relative z-10">
         {/* Top bar */}
         <div className="flex justify-between items-start mb-5">
-          <span className="px-3 py-1 bg-neutral-900 rounded-lg text-xs font-mono text-neutral-500 border border-neutral-800">#{d.id}</span>
+          <span className="px-3 py-1 bg-neutral-100 dark:bg-neutral-900 rounded-lg text-xs font-mono text-neutral-600 dark:text-neutral-500 border border-neutral-200 dark:border-neutral-800">#{d.id}</span>
           <div className="flex items-center gap-2">
             {hasOutcome && (
-              <span className="flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-green-500/10 text-green-400 border border-green-500/20">
+              <span className="flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-green-500/10 text-green-500 dark:text-green-400 border border-green-500/20">
                 <CheckCircle2 size={10} /> Tracked
               </span>
             )}
-            <ArrowUpRight className="text-neutral-600 group-hover:text-primary-500 transition-colors" size={18} />
+            <ArrowUpRight className="text-neutral-400 dark:text-neutral-600 group-hover:text-primary-500 transition-colors" size={18} />
           </div>
         </div>
 
         {/* Title */}
-        <h3 className="text-xl font-bold mb-3 line-clamp-2 leading-snug group-hover:text-primary-400 transition-colors">{d.title}</h3>
+        <h3 className="text-xl font-bold mb-3 line-clamp-2 leading-snug text-neutral-900 dark:text-white group-hover:text-primary-500 transition-colors">{d.title}</h3>
 
         {/* Date */}
-        <div className="flex items-center gap-2 text-neutral-600 text-xs mb-5">
+        <div className="flex items-center gap-2 text-neutral-500 dark:text-neutral-600 text-xs mb-5">
           <Calendar size={12} />
           {new Date(d.created_at).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' })}
         </div>
@@ -143,17 +143,17 @@ const DecisionCard = ({ decision: d, onClick }) => {
         {/* Options chips */}
         <div className="flex flex-wrap gap-2 mb-4">
           {(d.options || []).slice(0, 3).map((opt, i) => (
-            <span key={i} className="px-3 py-1 bg-neutral-950 rounded-full text-xs border border-neutral-800 text-neutral-400">{opt}</span>
+            <span key={i} className="px-3 py-1 bg-neutral-100 dark:bg-neutral-950 rounded-full text-xs border border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400">{opt}</span>
           ))}
           {(d.options || []).length > 3 && (
-            <span className="text-xs text-neutral-600 pt-1">+{d.options.length - 3}</span>
+            <span className="text-xs text-neutral-500 dark:text-neutral-600 pt-1">+{d.options.length - 3}</span>
           )}
         </div>
 
         {/* Outcome + rating */}
         {hasOutcome && (
-          <div className="mt-4 pt-4 border-t border-neutral-800 flex items-center justify-between">
-            <span className="text-xs text-neutral-500">Chose: <span className="text-neutral-200 font-medium">{d.actual_outcome}</span></span>
+          <div className="mt-4 pt-4 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-between">
+            <span className="text-xs text-neutral-600 dark:text-neutral-500">Chose: <span className="text-neutral-900 dark:text-neutral-200 font-medium">{d.actual_outcome}</span></span>
             {d.outcome_rating && (
               <span className="text-xs text-yellow-400 font-bold">{'★'.repeat(d.outcome_rating)}{'☆'.repeat(5 - d.outcome_rating)}</span>
             )}
@@ -167,10 +167,10 @@ const DecisionCard = ({ decision: d, onClick }) => {
 // ── Stat tile ───────────────────────────────────────────────────────────────
 const StatTile = ({ icon, label, value }) => (
   <div className="glass px-5 py-4 flex items-center gap-4">
-    <div className="p-2.5 bg-neutral-900 rounded-xl ring-1 ring-white/5 flex-shrink-0">{icon}</div>
+    <div className="p-2.5 bg-neutral-100 dark:bg-neutral-900 rounded-xl ring-1 ring-neutral-200 dark:ring-white/5 flex-shrink-0">{icon}</div>
     <div>
-      <p className="text-neutral-500 text-xs font-medium">{label}</p>
-      <p className="text-white font-black text-lg leading-tight">{value}</p>
+      <p className="text-neutral-600 dark:text-neutral-500 text-xs font-medium">{label}</p>
+      <p className="text-neutral-900 dark:text-white font-black text-lg leading-tight">{value}</p>
     </div>
   </div>
 );

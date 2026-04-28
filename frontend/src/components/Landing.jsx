@@ -68,7 +68,7 @@ const Landing = ({ onStart }) => {
         <div className="relative z-10 max-w-5xl w-full text-center">
 
           {/* Pill badge */}
-          <div className="inline-flex items-center gap-2.5 px-5 py-2.5 bg-neutral-800/60 backdrop-blur rounded-full border border-neutral-700/50 text-neutral-400 text-sm font-medium mb-10 animate-in fade-in slide-in-from-top-4 duration-700">
+          <div className="inline-flex items-center gap-2.5 px-5 py-2.5 bg-neutral-100 dark:bg-neutral-800/60 backdrop-blur rounded-full border border-neutral-200 dark:border-neutral-700/50 text-neutral-600 dark:text-neutral-400 text-sm font-medium mb-10 animate-in fade-in slide-in-from-top-4 duration-700">
             <span className="relative flex h-2 w-2">
               <span className="pulse-ring absolute inline-flex h-full w-full rounded-full bg-primary-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-primary-500" />
@@ -77,12 +77,12 @@ const Landing = ({ onStart }) => {
           </div>
 
           {/* Headline */}
-          <h1 className="text-6xl md:text-8xl font-black text-white mb-6 tracking-tight leading-none animate-in fade-in slide-in-from-bottom-4 duration-700 delay-100">
+          <h1 className="text-6xl md:text-8xl font-black text-neutral-900 dark:text-white mb-6 tracking-tight leading-none animate-in fade-in slide-in-from-bottom-4 duration-700 delay-100">
             Decide with{' '}
             <span className="animated-gradient-text">Intelligence.</span>
           </h1>
 
-          <p className="text-xl md:text-2xl text-neutral-400 mb-14 max-w-3xl mx-auto leading-relaxed animate-in fade-in slide-in-from-bottom-6 duration-700 delay-200">
+          <p className="text-xl md:text-2xl text-neutral-600 dark:text-neutral-400 mb-14 max-w-3xl mx-auto leading-relaxed animate-in fade-in slide-in-from-bottom-6 duration-700 delay-200">
             Quantify your biggest life decisions with constraint-weighted ML models, Gemini AI reasoning, and real-time risk analytics.
           </p>
 
@@ -91,13 +91,13 @@ const Landing = ({ onStart }) => {
             <button
               onClick={onStart}
               id="cta-start-analysis"
-              className="px-10 py-5 bg-white text-black font-black text-lg rounded-2xl flex items-center gap-3 hover:scale-105 active:scale-95 transition-all shadow-2xl shadow-white/10"
+              className="px-10 py-5 bg-neutral-900 dark:bg-white text-white dark:text-black font-black text-lg rounded-2xl flex items-center gap-3 hover:scale-105 active:scale-95 transition-all shadow-2xl shadow-black/10 dark:shadow-white/10"
             >
               START ANALYSIS <ArrowRight size={22} />
             </button>
             <button
               onClick={() => document.getElementById('features-section')?.scrollIntoView({ behavior: 'smooth' })}
-              className="px-10 py-5 border border-neutral-700 text-white font-bold text-lg rounded-2xl hover:bg-neutral-800/60 transition-all backdrop-blur"
+              className="px-10 py-5 border border-neutral-300 dark:border-neutral-700 text-neutral-900 dark:text-white font-bold text-lg rounded-2xl hover:bg-neutral-100 dark:hover:bg-neutral-800/60 transition-all backdrop-blur"
             >
               SEE CAPABILITIES
             </button>
@@ -107,8 +107,8 @@ const Landing = ({ onStart }) => {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-2xl mx-auto animate-in fade-in duration-1000 delay-500">
             {STATS.map(({ value, label }) => (
               <div key={label} className="text-center">
-                <p className="text-3xl font-black text-primary-400 mb-1">{value}</p>
-                <p className="text-xs text-neutral-500 font-medium uppercase tracking-widest">{label}</p>
+                <p className="text-3xl font-black text-primary-500 mb-1">{value}</p>
+                <p className="text-xs text-neutral-500 dark:text-neutral-500 font-medium uppercase tracking-widest">{label}</p>
               </div>
             ))}
           </div>
@@ -118,17 +118,17 @@ const Landing = ({ onStart }) => {
       {/* ── Features section ─────────────────────────────────────────────── */}
       <section id="features-section" className="w-full max-w-6xl px-8 pb-24">
         <div className="text-center mb-14">
-          <h2 className="text-3xl font-black text-white mb-3">Everything You Need to Decide Smarter</h2>
-          <p className="text-neutral-500 max-w-xl mx-auto">Six intelligent layers working together to transform your gut-feeling into a quantified, defensible choice.</p>
+          <h2 className="text-3xl font-black text-neutral-900 dark:text-white mb-3">Everything You Need to Decide Smarter</h2>
+          <p className="text-neutral-600 dark:text-neutral-500 max-w-xl mx-auto">Six intelligent layers working together to transform your gut-feeling into a quantified, defensible choice.</p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
           {FEATURES.map(({ icon, title, desc, bg }) => (
-            <div key={title} className="glass p-8 group hover:border-neutral-600/60 transition-all">
+            <div key={title} className="glass p-8 group hover:border-neutral-300 dark:hover:border-neutral-600/60 transition-all">
               <div className={`w-12 h-12 flex items-center justify-center ${bg} rounded-xl mb-6 group-hover:scale-110 transition-transform`}>
                 {icon}
               </div>
-              <h4 className="text-lg font-bold text-white mb-3">{title}</h4>
-              <p className="text-neutral-400 text-sm leading-relaxed">{desc}</p>
+              <h4 className="text-lg font-bold text-neutral-900 dark:text-white mb-3">{title}</h4>
+              <p className="text-neutral-600 dark:text-neutral-400 text-sm leading-relaxed">{desc}</p>
             </div>
           ))}
         </div>

@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { Layout, PlusCircle, History, BarChart2, Home as HomeIcon } from 'lucide-react';
+import { Layout, PlusCircle, History, BarChart2, Home as HomeIcon, Sun, Moon } from 'lucide-react';
 import DecisionForm from './components/DecisionForm';
 import Dashboard from './components/Dashboard';
 import HistoryPage from './components/HistoryPage';
 import Landing from './components/Landing';
+import { useTheme } from './contexts/ThemeContext';
 
 const NAV_ITEMS = [
   { view: 'home',      icon: <HomeIcon />,    label: 'Home'      },
@@ -15,6 +16,7 @@ const NAV_ITEMS = [
 const App = () => {
   const [view, setView]                       = useState('home');
   const [currentDecisionId, setCurrentDecisionId] = useState(null);
+  const { theme, toggleTheme } = useTheme();
 
   const navigateToDashboard = (id) => {
     setCurrentDecisionId(id);
@@ -22,10 +24,10 @@ const App = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-neutral-900">
+    <div className="min-h-screen flex flex-col bg-neutral-50 dark:bg-neutral-900 transition-colors">
 
       {/* ── Sidebar ──────────────────────────────────────────────────────── */}
-      <nav className="fixed top-0 left-0 bottom-0 w-20 flex flex-col items-center py-8 bg-neutral-950 border-r border-neutral-800 z-50">
+      <nav className="fixed top-0 left-0 bottom-0 w-20 flex flex-col items-center py-8 bg-white dark:bg-neutral-950 border-r border-neutral-200 dark:border-neutral-800 z-50 transition-colors">
 
         {/* Logo */}
         <div className="mb-10">
@@ -50,8 +52,17 @@ const App = () => {
           })}
         </div>
 
+        {/* Theme toggle */}
+        <button
+          onClick={toggleTheme}
+          title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+          className="p-3 rounded-xl text-neutral-500 dark:text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-all mb-4 group"
+        >
+          {theme === 'dark' ? <Sun size={22} /> : <Moon size={22} />}
+        </button>
+
         {/* Version badge */}
-        <div className="text-[10px] font-mono text-neutral-700 tracking-widest">v2.0</div>
+        <div className="text-[10px] font-mono text-neutral-400 dark:text-neutral-700 tracking-widest">v2.0</div>
       </nav>
 
       {/* ── Main content ─────────────────────────────────────────────────── */}
@@ -73,7 +84,7 @@ const NavItem = ({ icon, label, active, onClick }) => (
       className={`p-3 rounded-xl transition-all duration-200 ${
         active
           ? 'bg-primary-500 text-white shadow-xl shadow-primary-500/30'
-          : 'text-neutral-500 hover:text-neutral-200 hover:bg-neutral-800'
+          : 'text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800'
       }`}
     >
       {React.cloneElement(icon, { size: 22 })}

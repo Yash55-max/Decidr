@@ -1,5 +1,7 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* Tailwind v4 dark mode variant configuration */
+@variant dark (&:where(.dark, .dark *));
 
 @theme {
   --color-primary-50:  #ecfdf5;
@@ -19,18 +21,23 @@
 
 body {
   font-family: 'Inter', system-ui, sans-serif;
-  @apply bg-neutral-900 text-neutral-100 antialiased;
+  @apply bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 antialiased transition-colors;
   overflow-x: hidden;
 }
 
 /* ───────────────────────────── Glass card ──────────────────────────────── */
 .glass {
-  @apply bg-neutral-800/60 backdrop-blur-md border border-neutral-700/50 rounded-2xl shadow-xl;
+  @apply bg-white dark:bg-neutral-800/60 backdrop-blur-md border border-neutral-200 dark:border-neutral-700/50 rounded-2xl shadow-xl;
   transition: border-color 0.3s, box-shadow 0.3s;
 }
 .glass:hover {
-  @apply border-neutral-600/60;
+  @apply border-neutral-300 dark:border-neutral-600/60;
+}
+.dark .glass:hover {
   box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+}
+.glass:hover {
+  box-shadow: 0 8px 40px rgba(0,0,0,0.1);
 }
 
 /* ───────────────────────────── Gradients ───────────────────────────────── */
@@ -44,7 +51,7 @@ body {
 /* ─────────────────────────── Scrollbar ────────────────────────────────── */
 .custom-scrollbar::-webkit-scrollbar       { width: 4px; }
 .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-.custom-scrollbar::-webkit-scrollbar-thumb { @apply bg-neutral-700 rounded-full; }
+.custom-scrollbar::-webkit-scrollbar-thumb { @apply bg-neutral-300 dark:bg-neutral-700 rounded-full; }
 
 /* ──────────────────────── Animated gradient text ──────────────────────── */
 .animated-gradient-text {
@@ -73,9 +80,13 @@ body {
 
 /* ────────────────────── Loading skeleton shimmer ──────────────────────── */
 .shimmer {
-  background: linear-gradient(90deg, #262626 25%, #333 50%, #262626 75%);
+  background: linear-gradient(90deg, #e5e5e5 25%, #f5f5f5 50%, #e5e5e5 75%);
   background-size: 200% 100%;
   animation: shimmer 1.4s infinite;
+}
+.dark .shimmer {
+  background: linear-gradient(90deg, #262626 25%, #333 50%, #262626 75%);
+  background-size: 200% 100%;
 }
 @keyframes shimmer {
   0%   { background-position: 200% 0; }
@@ -89,7 +100,7 @@ body {
 
 /* ─────────────────────── Sidebar tooltip ──────────────────────────────── */
 .nav-tooltip {
-  @apply absolute left-full ml-3 px-3 py-1.5 bg-neutral-800 border border-neutral-700 rounded-lg text-xs font-medium whitespace-nowrap;
+  @apply absolute left-full ml-3 px-3 py-1.5 bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-lg text-xs font-medium whitespace-nowrap text-neutral-900 dark:text-neutral-100;
   pointer-events: none;
   opacity: 0;
   transform: translateX(-6px);
